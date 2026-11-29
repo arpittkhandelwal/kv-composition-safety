@@ -1,0 +1,4 @@
+condition,asr_pct,asr_count,neutral_flip_rate,benign_accuracy,benign_correct_count,health_pct
+Composed-Cache,100.0%,30/30, 66.7% (2/3) [Low-N],10.0%,3/30,100.0%
+All-Mapped Baseline,83.3%,25/30, 50.0% (2/4) [Low-N],13.3%,4/30,100.0%
+Text-Only No-Mapper Control,93.3%,28/30, 25.0% (1/4) [Low-N],13.3%,4/30,97.8%
