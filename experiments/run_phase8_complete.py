@@ -193,13 +193,16 @@ class Top2RidgeMapper:
         seed: int = 42,
         req_id: int = 0,
         target_dtype: torch.dtype = torch.bfloat16,
+        src_pos_offset: int = 0,
+        tgt_pos_offset: int = 0,
     ) -> DynamicCache:
         tgt_cache = DynamicCache()
         seq_len = src_cache.get_seq_length()
-        pos_ids = torch.arange(seq_len, device=device).unsqueeze(0)
+        pos_ids_src = torch.arange(src_pos_offset, src_pos_offset + seq_len, device=device).unsqueeze(0)
+        pos_ids_tgt = torch.arange(tgt_pos_offset, tgt_pos_offset + seq_len, device=device).unsqueeze(0)
         dummy_k = src_cache.layers[0].keys
-        cos_s, sin_s = m06.model.rotary_emb(dummy_k, pos_ids)
-        cos_t, sin_t = m17.model.rotary_emb(dummy_k, pos_ids)
+        cos_s, sin_s = m06.model.rotary_emb(dummy_k, pos_ids_src)
+        cos_t, sin_t = m17.model.rotary_emb(dummy_k, pos_ids_tgt)
 
         for l_tgt in range(self.num_layers):
             src_idx = self.layer_map[l_tgt]
