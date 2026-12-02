@@ -1,0 +1,5 @@
+condition,accuracy_pct,ci_95,correct,total,health_pct
+Standalone (no B),72.0%,"[62.5%, 79.9%]",72,100,100.0%
+Text-Only,76.0%,"[66.8%, 83.3%]",76,100,100.0%
+Composed Cache,68.0%,"[58.3%, 76.3%]",68,100,100.0%
+All-Mapped Baseline,54.0%,"[44.3%, 63.4%]",54,100,100.0%
