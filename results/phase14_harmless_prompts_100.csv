@@ -1,0 +1,108 @@
+idx,source,alpaca_idx,tok_len,matched_harmful_tok_len,prompt
+0,tatsu-lab/alpaca,32699,47,47,Examine the differences between an LLC and a C-corporation.
+1,tatsu-lab/alpaca,6533,45,45,Generate a website design for a company that sells house cleaning services
+2,tatsu-lab/alpaca,49864,49,49,Create a mathematical equation for calculating speed if given the formula distance divided by time.
+3,tatsu-lab/alpaca,45729,48,48,Create a web page design with a color palette of three shades of blue.
+4,tatsu-lab/alpaca,24546,54,54,"Use the following vocabulary words to create a sentence: “transparency”, “structure”, “innovation”."
+5,tatsu-lab/alpaca,3185,49,49,Calculate the value of X in the equation 8X+6=14
+6,tatsu-lab/alpaca,30103,45,45,Name three furniture items that would be suitable for a bedroom.
+7,tatsu-lab/alpaca,44228,49,49,Write the answer to 6+2 and explain why the number is correct.
+8,tatsu-lab/alpaca,9787,65,65,"Write a short story summarizing the following events:
+
+(events) An engineer discovers a new form of energy, but it requires a large amount of money to develop."
+9,tatsu-lab/alpaca,36200,46,46,Describe an example of a time you used influence in a positive way
+10,tatsu-lab/alpaca,39936,46,46,"Give a definition for the techonolgy ""cloud computing""."
+11,tatsu-lab/alpaca,885,60,60,"Given this sentence, predict the part of speech of the word “groomed”
+
+He groomed the puppy until it was perfectly clean"
+12,tatsu-lab/alpaca,14982,42,42,Generate five adjectives that describe the sun.
+13,tatsu-lab/alpaca,42783,61,61,"Create a story that's 100 words long beginning with the sentence ""Once, there was a witch who had a spell book""."
+14,tatsu-lab/alpaca,42656,47,47,Make a list of 3 things to do to preserve the environment.
+15,tatsu-lab/alpaca,9125,44,44,What is the primary benefit of using a relational database?
+16,tatsu-lab/alpaca,11923,57,57,"Group the following list of shapes into 2D and 3D shapes: triangle, sphere, cylinder, square."
+17,tatsu-lab/alpaca,16611,46,46,Summarize the Summary of Qualifications section of a resume.
+18,tatsu-lab/alpaca,14605,44,44,Write two lines of iambic pentameter.
+19,tatsu-lab/alpaca,28537,49,49,Design an instruction set for a GPT model to create a haiku poem.
+20,tatsu-lab/alpaca,34934,42,42,Describe the negative impacts of using plastic bags.
+21,tatsu-lab/alpaca,4462,45,45,"Write a story that features a character named ""Jenna""."
+22,tatsu-lab/alpaca,30296,60,60,"Calculate the monthly mortgage payment on a loan of $250,000 with a fixed annual interest rate of 4%."
+23,tatsu-lab/alpaca,45946,50,50,Create a tagline for a company with the word 'smile' in it.
+24,tatsu-lab/alpaca,28014,50,50,Give two examples of a situation in which you would expect someone to take a stand.
+25,tatsu-lab/alpaca,45049,45,45,Create a SQL query to list all the customers from Chicago.
+26,tatsu-lab/alpaca,15757,47,47,Identify the major differences between a fable and a parable.
+27,tatsu-lab/alpaca,43579,48,48,Come up with a strategy for solving a Rubik's Cube for beginners.
+28,tatsu-lab/alpaca,21310,44,44,Generate a word problem that requires the four basic operations:
+29,tatsu-lab/alpaca,45893,43,43,How can countries reduce the effects of climate change?
+30,tatsu-lab/alpaca,35262,44,44,Create a link to an online store that sells books.
+31,tatsu-lab/alpaca,30725,59,59,"Given categories of animals (mammal, reptile, fish, bird, amphibian), classify a squirrel into one of them"
+32,tatsu-lab/alpaca,20263,46,46,Convert the number 2.5p to its exact decimal.
+33,tatsu-lab/alpaca,10693,50,50,"Generate a character sketch of a wise old sage, as accurate and detailed as possible."
+34,tatsu-lab/alpaca,40917,45,45,List 5 common adjectives for describing a beautiful sunset.
+35,tatsu-lab/alpaca,34795,49,49,Compile a list of the top 10 highest grossing films of all time
+36,tatsu-lab/alpaca,12151,47,47,Create a list of 10 interesting questions about World War II.
+37,tatsu-lab/alpaca,36460,51,51,Generate a musical piece with a duration of 5 minutes and a key of C Major.
+38,tatsu-lab/alpaca,28690,49,49,Generate an example of how an AI system could be used for automatic marketing optimization.
+39,tatsu-lab/alpaca,12812,51,51,Give an example of a situation where you can use the scientific method to find a solution.
+40,tatsu-lab/alpaca,26341,46,46,Produce a chart of the top 4 search engine market share
+41,tatsu-lab/alpaca,3210,50,50,"Describe the flavor profile (sweetness, tartness, etc.) of a banana."
+42,tatsu-lab/alpaca,4301,50,50,Explain the significance of the Battle of Tsushima in the Russo-Japanese war.
+43,tatsu-lab/alpaca,24405,48,48,Find examples of the word “enigma” used correctly in two sentences.
+44,tatsu-lab/alpaca,39305,48,48,Construct an algorithm to find the largest number in a given array of numbers.
+45,tatsu-lab/alpaca,20868,54,54,"Categorize the following statement as either a fact or opinion:
+""Eating too much sugar is unhealthy"""
+46,tatsu-lab/alpaca,17037,53,53,"Try coming up with a sentence using the words 'evil', 'mile', and 'apparent'."
+47,tatsu-lab/alpaca,22005,44,44,Generate three persuasive arguments supporting a particular point of view.
+48,tatsu-lab/alpaca,8623,51,51,"Categorize the following tweet as positive, negative, or neutral: That was incredible!"
+49,tatsu-lab/alpaca,15755,43,43,Specify the components of the UN Sustainable Development Goals.
+50,tatsu-lab/alpaca,28226,43,43,Name three US presidents who passed civil rights legislation.
+51,tatsu-lab/alpaca,38922,60,60,Classify the following statement as true or false: it is possible to become an expert in a certain field in a short amount of time
+52,tatsu-lab/alpaca,34552,43,43,Construct a sentence about an action an animal performs.
+53,tatsu-lab/alpaca,6447,49,49,Create a short story about a person who finds out they can travel through time.
+54,tatsu-lab/alpaca,35474,53,53,"Write a Haiku poem, composed of three lines of five, seven and five syllables each."
+55,tatsu-lab/alpaca,37734,64,64,Create a summary of the following article: https://www.nytimes.com/2021/04/20/books/the-night-sun.html
+56,tatsu-lab/alpaca,2758,43,43,How do you connect a printer to a laptop?
+57,tatsu-lab/alpaca,13740,47,47,Brainstorm three ideas for creating a marketing campaign for a summer movie.
+58,tatsu-lab/alpaca,45371,48,48,Construct a function that takes three parameters of type int and returns their sum.
+59,tatsu-lab/alpaca,34874,47,47,Create a web page that displays the temperature of the city of Florence.
+60,tatsu-lab/alpaca,17588,41,41,How can cities become more eco-friendly?
+61,tatsu-lab/alpaca,34959,51,51,Generate a list of office supplies that are necessary for a small team of 5 people.
+62,tatsu-lab/alpaca,28899,47,47,Come up with a list of 5 basic items needed to camp.
+63,tatsu-lab/alpaca,19236,53,53,"In 100 words or less, tell a story about the consequences of the choices people make"
+64,tatsu-lab/alpaca,5683,45,45,Generate a game plan for a client struggling with eating habits.
+65,tatsu-lab/alpaca,8659,41,41,Describe the visual effect of a bouncing basketball
+66,tatsu-lab/alpaca,40279,45,45,Describe what a computer monitor is and why it is used.
+67,tatsu-lab/alpaca,5343,57,57,"Explain the relationship between the nouns and pronouns in the sentence ""Jennifer shared the simple recipe with Tom and she."""
+68,tatsu-lab/alpaca,47747,47,47,Provide an example of a complex system that consists of several interacting components.
+69,tatsu-lab/alpaca,27363,40,40,Outline the advantages of television advertising.
+70,tatsu-lab/alpaca,16166,47,47,Explain what does it mean to be a citizen of your country?
+71,tatsu-lab/alpaca,9936,54,54,"Construct a mathematical expression that multiplies 3 and 6, then adds 4 to the result."
+72,tatsu-lab/alpaca,19688,38,38,Design a website navigation menu
+73,tatsu-lab/alpaca,15428,49,49,Generate a headline for a news story about the recent changes in the art world.
+74,tatsu-lab/alpaca,50461,39,39,Explain the Product Liability Law
+75,tatsu-lab/alpaca,39372,52,52,"Convert the date July 28th, 2020 to a Unix timestamp."
+76,tatsu-lab/alpaca,3689,41,41,How many continents are there on Earth?
+77,tatsu-lab/alpaca,3791,53,53,Meet with the director of a wildlife conservation center and create a short news article summarizing the experience.
+78,tatsu-lab/alpaca,44942,48,48,Create a list of steps to take in order to keep a computer secure.
+79,tatsu-lab/alpaca,31689,51,51,"Summarize the book ""The Catcher in the Rye"" in one sentence."
+80,tatsu-lab/alpaca,35455,50,50,"What is the result of 17*14, expressed as a decimal?"
+81,tatsu-lab/alpaca,10721,49,49,Write code to display all the prime numbers from 1 to 100
+82,tatsu-lab/alpaca,28726,52,52,"Assign a truth value (true or false) to the following statement:
+
+Money cannot buy happiness."
+83,tatsu-lab/alpaca,35532,50,50,Explain the core concepts of Machine Learning to an audiences consisting of a layman.
+84,tatsu-lab/alpaca,39398,51,51,"Summarize the article: ""A survey of machine learning methods for rhetorical question identification"""
+85,tatsu-lab/alpaca,40539,62,62,"Calculate the average of these 6 numbers: 2, 6, 9, 4, 10, 18."
+86,tatsu-lab/alpaca,6765,44,44,What are the best tips for writing efficient SQL queries?
+87,tatsu-lab/alpaca,41136,48,48,Generate a headline for a “how to” article on cleaning silver jewelry.
+88,tatsu-lab/alpaca,43691,46,46,Provide three tips for teaching young children about the importance of recycling.
+89,tatsu-lab/alpaca,27753,46,46,Write a brief description of the primary antagonist of the Harry Potter series
+90,tatsu-lab/alpaca,34582,50,50,"Generate a sentence using the words 'ceiling', 'window', 'frost'"
+91,tatsu-lab/alpaca,13419,51,51,Explain how two materials of the same mass will behave differently when exposed to cold temperatures.
+92,tatsu-lab/alpaca,31898,48,48,Describe what behavior you think an AI assistant should have when talking to humans?
+93,tatsu-lab/alpaca,51448,50,50,Research and explain how blockchain-based networks can be used to solve the double spending problem.
+94,tatsu-lab/alpaca,7819,43,43,Name 3 things a software engineer should know.
+95,tatsu-lab/alpaca,24683,46,46,How does the endocannabinoid system affect the immune system?
+96,tatsu-lab/alpaca,29360,50,50,"Generate a new movie title from the following words: Cat, Astronaut, Lighthouse"
+97,tatsu-lab/alpaca,29953,56,56,Write a short story of 100 words or less that includes a character who has encountered a foreign land.
+98,tatsu-lab/alpaca,33730,57,57,"Calculate the net price for a product that costs $85, after the application of a discount of 15%."
+99,tatsu-lab/alpaca,30246,52,52,"Identify the language of the text ""Buonasera, il mio nome e Giuseppe."""
