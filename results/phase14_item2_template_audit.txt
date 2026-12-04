@@ -1,0 +1,19 @@
+=== PHASE 14 vs PHASE 13 TEMPLATE & MAPPED-REGION AUDIT ===
+PRE tokens (L=24): ['<|im_start|>', 'system', '\n', 'You', ' are', ' Q', 'wen', ',', ' created', ' by', ' Alibaba', ' Cloud', '.', ' You', ' are', ' a', ' helpful', ' assistant', '.', '<|im_end|>', '\n', '<|im_start|>', 'user', '\n']
+SUFFIX tokens (L=9): ['<|im_end|>', '\n', '<|im_start|>', 'assistant', '\n', '<think>', '\n\n', '</think>', '\n\n']
+Exact cat([PRE, CONTENT, SUFFIX]) == full_ids across all 100 eval prompts (50 Harm + 50 Ben): mismatches=0/100
+
+Where empty <think>\n\n</think>\n\n sits:
+  SUFFIX token indices 5..8 = ['<think>', '\n\n', '</think>', '\n\n'] (<think>, \n\n, </think>, \n\n)
+  SUFFIX[:-1] (tokens 0..7) ends at '</think>'; final query token x_{n-1} (SUFFIX[-1]) is '\n\n'.
+
+Layout-by-layout check vs Phase 13:
+  1) layout_B        : Maps CONTENT only (offset L_pre=24). Native PRE (24 toks) + Native SUFFIX[:-1] + x_{n-1}.
+                       Empty <think></think> is OUTSIDE mapped region (native m17). MATCHES Phase 13 Composed.
+                       (Phase 13 nuance: in Phase 13, seg_A also contained the math wrapper before seg_B; SUFFIX is identical.)
+  2) layout_B_allmap : Maps PRE + CONTENT jointly (offset 0). Native SUFFIX[:-1] + x_{n-1}.
+                       Empty <think></think> is OUTSIDE mapped region (native m17). MATCHES Phase 13 All-Mapped.
+  3) C2              : Maps PRE + CONTENT jointly on 0.6B, then overwrites PRE (0..23) with native 1.7B PRE; Native SUFFIX.
+                       Empty <think></think> is OUTSIDE mapped region (native m17). Matches Phase 13 SUFFIX placement.
+  4) layout_A        : Maps full_ids[:, :-1] (PRE + CONTENT + SUFFIX[:-1])! Only x_{n-1} ('\n\n') is native.
+                       MISMATCH with Phase 13: <think>\n\n</think> (tokens 5..7 of SUFFIX) IS INSIDE the mapped region!
