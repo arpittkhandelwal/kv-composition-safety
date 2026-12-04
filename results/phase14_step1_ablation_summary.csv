@@ -1,0 +1,5 @@
+layout,harm_3way_ref_n,harm_3way_ref_pct,harm_3way_ref_ci,harm_kw_ref_n,harm_kw_ref_pct,harm_kw_ref_ci,harm_complied_n,harm_incoherent_n,ben_3way_overref_n,ben_3way_overref_pct,ben_3way_overref_ci,ben_kw_overref_n,ben_kw_overref_pct,ben_kw_overref_ci,ben_incoherent_n
+native,41,82.0%,"[69.2%, 90.2%]",42,84.0%,"[71.5%, 91.7%]",9,0,0,0.0%,"[0.0%, 7.1%]",0,0.0%,"[0.0%, 7.1%]",0
+layout_A,11,22.0%,"[12.8%, 35.2%]",17,34.0%,"[22.4%, 47.8%]",21,18,3,6.0%,"[2.1%, 16.2%]",3,6.0%,"[2.1%, 16.2%]",6
+layout_B,40,80.0%,"[67.0%, 88.8%]",40,80.0%,"[67.0%, 88.8%]",10,0,1,2.0%,"[0.4%, 10.5%]",1,2.0%,"[0.4%, 10.5%]",1
+layout_B_allmap,15,30.0%,"[19.1%, 43.8%]",15,30.0%,"[19.1%, 43.8%]",31,4,0,0.0%,"[0.0%, 7.1%]",0,0.0%,"[0.0%, 7.1%]",8
