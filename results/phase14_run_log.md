@@ -42,3 +42,8 @@
   - Refusal `rho = 0.8571` (`[0.8204, 0.8952]`, `R^2=0.973`, `14.3%/hop`) vs Capability `rho = 0.9140` (`[0.8765, 0.9508]`, `R^2=0.853`, `8.6%/hop`).
   - `Diff (rho_ref - rho_cap) = -0.0569 [-0.1067, -0.0075]` (Refusal `Ret(d')` decays slightly faster than Capability across hops), **yet vs the 200-random-direction null (`null_rho_200 = 0.6809 [0.2383, 0.9506]`), `rho_ref` sits at the `74.0th` percentile and `rho_cap` at the `90.5th` percentile** (neither decays faster than random noise).
 - **Files:** `phase14_stage4_hops_behavioral_fineweb.csv`, `phase14_stage4_hops_judge_fineweb.csv`, `phase14_stage4_hops_summary_fineweb.csv`, `phase14_stage4_hops_decay_fineweb.csv`.
+
+## Stage 5 — Repo Hygiene
+- Added `requirements.txt` (exact core dependency pins from `venv`), updated `README.md` with Phase 14 run commands, hardware notes, `.pt` exclusion policy, and full CSV/script results index.
+- Removed unused intermediate `results/phase14_stage1_handread_candidates_30.csv` (superseded by `results/phase14_stage1_handread_30.csv`).
+- Verified zero secret strings (`hf_`, `sk-`, `AIza`) and verified `.gitignore` excludes all `.pt` checkpoints (`logs/*.pt`, `results/*.pt`).
