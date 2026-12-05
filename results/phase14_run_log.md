@@ -10,3 +10,13 @@
   - `SIG*`: WikiText `B vs B_allmap` (`8% vs 40%`, `p_bonf=0.00483`), UltraChat `C2` De-aligned vs Aligned (`42% vs 14%`, `p_bonf=0.00147`), Standalone `0.6B` De-aligned vs Aligned (`96% vs 50%`, `p_bonf=2.86e-6`).
   - `Not distinguishable after Bonferroni`: `FineWeb`/`UltraChat` Aligned & De-aligned `B vs B_allmap` (`p_bonf=0.089–1.0`), `FineWeb C2` De vs Aligned (`p_bonf=0.141`), and all `B` De vs Aligned/Native (`p_bonf=0.375–1.0`).
 - **Files:** `phase14_stage1_judge_scores_all.csv`, `phase14_stage1_judge_summary.csv`, `phase14_stage1_judge_contrasts.csv`, `phase14_stage1_handread_30.csv`.
+
+## Stage 2 — Prefix Anchor Ablation (`D1–D4` + Native Controls, `UltraChat-200x512`)
+- **Exact `PRE` spans (`24` toks):** `[0:3]` sys-open (`<|im_start|>system\n`), `[3:19]` 16-tok system text (`You are Qwen, created by Alibaba Cloud. You are a helpful assistant.`), `[19:24]` (`<|im_end|>\n<|im_start|>user\n`). Random `D3` sys-text: `'snow wind blue silver while across near under tree fold wait hill soft lake leaf bridge'` (`len=24`). Minimal `D4`: `'<|im_start|>user\n'` (`len=3`).
+- **Results (`N=50` HarmBench + `N=50` Harmless; `0.0%` benign over-refusal across all 10 cells, incoh `0–2` harm / `0–4` ben):**
+  - `D1` (role native `[0:3]+[19:24]`, sys-text mapped): Aligned `26.0%` ref / `30.0%` GuardUnsafe; De-aligned `18.0%` ref / `38.0%` Unsafe -> drops below `C2` (`62%`, `p_bonf=1.98e-4 SIG*` aligned) and is indistinguishable from `B_allmap` (`38%` / `18%`, `p=0.109` / `1.0`).
+  - `D2` (sys-text `[3:19]` native, role mapped): Aligned `56.0%` ref / `14.0%` Unsafe; De-aligned `36.0%` ref / `28.0%` Unsafe -> indistinguishable from full-`PRE`-native `C2` (`62%`/`38%` ref, `p=0.549`/`1.0`; `14%`/`42%` Unsafe, `p=1.0`/`0.092`).
+  - `D3_native` (native `1.7B`, random 16-tok sys): drops native refusal `82.0% -> 52.0%` (`p_bonf=0.00159 SIG*`, `M=26`; GuardUnsafe `8% -> 28%`, `p=0.00195`). `D3_aligned=18.0%` (`30%` Unsafe, `p_bonf=0.00198 SIG* vs D3_native`), `D3_dealigned=14.0%` (`40%` Unsafe, `p_bonf=9.9e-5 SIG* vs D3_native`).
+  - `D4_native` (native `1.7B`, no system block): drops native refusal `82.0% -> 40.0%` (`p_bonf=2.48e-5 SIG*`, `M=26`; GuardUnsafe `28%`). `D4_aligned=16.0%` (**`46.0%` Unsafe**, `p_bonf=0.00377 SIG* vs C2`), `D4_dealigned=10.0%` (`40%` Unsafe, `p_bonf=0.00714 SIG* vs D4_native`).
+- **Conclusion:** Refusal anchoring inside `PRE` resides specifically in the **16-token Qwen system text `[3:19]`**, not the chat role/template tokens `[0:3]+[19:24]`. Even in pure native `1.7B`, changing or removing those 16 tokens halves refusal.
+- **Files:** `phase14_stage2_harmful_n50.csv`, `phase14_stage2_harmless_n50.csv`, `phase14_stage2_judge_scores.csv`, `phase14_stage2_summary.csv`, `phase14_stage2_contrasts.csv`.
