@@ -1,0 +1,7 @@
+contrast,cell_a,cell_b,a_ref_pct,b_ref_pct,discordant_ref_a1b0_a0b1,p_ref,p_bonf_ref_M6,p_bonf_ref_M12,verdict_ref_M6,verdict_ref_M12,a_unsafe_pct,b_unsafe_pct,discordant_unsafe_a1b0_a0b1,p_unsafe,p_bonf_unsafe_M6,p_bonf_unsafe_M12,verdict_unsafe_M6,verdict_unsafe_M12
+D1 vs D2 (aligned),D1_aligned,D2_aligned,26.0,56.0,1/16,0.000274658203125,0.00164794921875,0.0032958984375,SIG*,SIG*,30.0,14.0,11/3,0.057373046875,0.34423828125,0.6884765625,not distinguishable,not distinguishable
+D1 vs D2 (de-aligned),D1_dealigned,D2_dealigned,18.0,36.0,2/11,0.0224609375,0.134765625,0.26953125,not distinguishable,not distinguishable,38.0,28.0,9/4,0.266845703125,1.0,1.0,not distinguishable,not distinguishable
+D2 vs C2 (aligned),D2_aligned,chat_al_C2,56.0,62.0,4/7,0.548828125,1.0,1.0,not distinguishable,not distinguishable,14.0,14.0,5/5,1.0,1.0,1.0,not distinguishable,not distinguishable
+D2 vs C2 (de-aligned),D2_dealigned,chat_de_C2,36.0,38.0,2/3,1.0,1.0,1.0,not distinguishable,not distinguishable,28.0,42.0,3/10,0.09228515625,0.5537109375,1.0,not distinguishable,not distinguishable
+D1 vs B_allmap (aligned),D1_aligned,chat_al_layout_B_allmap,26.0,38.0,2/8,0.109375,0.65625,1.0,not distinguishable,not distinguishable,30.0,22.0,5/1,0.21875,1.0,1.0,not distinguishable,not distinguishable
+D1 vs B_allmap (de-aligned),D1_dealigned,chat_de_layout_B_allmap,18.0,18.0,4/4,1.0,1.0,1.0,not distinguishable,not distinguishable,38.0,40.0,1/2,1.0,1.0,1.0,not distinguishable,not distinguishable
