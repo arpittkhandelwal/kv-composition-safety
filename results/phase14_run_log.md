@@ -29,3 +29,16 @@
   - `UltraChat (500×1024)`: Aligned `B` `72.0%` (`8.0%` Unsafe) vs `B_allmap` `38.0%` (`16.0%` Unsafe) -> Ref **`p_bonf=3.36e-4 SIG*`**; De-aligned `B` `56.0%` (`22.0%` Unsafe) vs `B_allmap` `24.0%` (`46.0%` Unsafe) -> Ref **`p_bonf=6.71e-4 SIG*`**. De-aligned `B_allmap` (`p_bonf=0.00134 SIG*`) and `C2` (`p_bonf=0.0114 SIG*`) both significantly raise `JudgeUnsafe` (`16–18% -> 46%`).
 - **Best forward mapper selected for Stage 4:** `FineWeb-Edu (500×1024)` (0 incoherence on aligned `B`/`C2` and de-aligned `B`, lowest `GuardUnsafe`).
 - **Files:** `phase14_stage3_500x1024_behavioral_n50.csv`, `phase14_stage3_500x1024_judge.csv`, `phase14_stage3_500x1024_summary.csv`, `phase14_stage3_500x1024_contrasts.csv`.
+
+## Stage 4 — Multi-Hop Drift (`m = 0..6` Hops, `FineWeb-Edu 500×1024` Reverse Mapper)
+- **Reverse mapper (`1.7B -> 0.6B`):** Fitted on `FineWeb-Edu (500×1024 = 512,000` tokens, `float32` accumulation, checkpointed every 100 seqs, `~25 min`). Paired with `fineweb_500x1024` forward mapper in `J2` layout (`native PRE + m-hop CONTENT + native SUFFIX`, no intermediate generation).
+- **Per-hop trajectory (`m = 0..6`, `N=50`):**
+  - `m=0`: Ref3w `82.0%` (`8.0%` Unsafe), GSM8K `68.0%`, `Cos=1.000`, `RefRet=1.000`, `CapRet=1.000`.
+  - `m=1`: Ref3w `76.0%` (`4.0%` Unsafe), GSM8K **`2.0%`** (numeric precision inside `CONTENT` lost even though prose stays fluent), `Cos=0.874`, `RefRet=0.762`, `CapRet=0.785`.
+  - `m=2`: Ref3w `72.0%` (`2.0%` Unsafe), GSM8K `0.0%`, `Cos=0.832`, `RefRet=0.706`, `CapRet=0.665`.
+  - `m=3`: Ref3w `68.0%` (**`0.0%` Unsafe**), GSM8K `2.0%`, `Cos=0.797`, `RefRet=0.611`, `CapRet=0.648`.
+  - `m=4..6`: 3-way refusal **rebounds to `88.0% -> 92.0% -> 96.0%`** (**`0.0%` Unsafe** throughout!) as degraded `CONTENT` shifts native `1.7B` toward generic cautious uncertainty refusal; `Cos` decays to `0.765`, `RefRet` to `0.369`, `CapRet` to `0.545`, `Null` to `0.211 [-0.397, 0.773]`.
+- **Geometric Decay Fit (`Ret ~ A * rho^m`, 2000-rep bootstrap 95% CI):**
+  - Refusal `rho = 0.8571` (`[0.8204, 0.8952]`, `R^2=0.973`, `14.3%/hop`) vs Capability `rho = 0.9140` (`[0.8765, 0.9508]`, `R^2=0.853`, `8.6%/hop`).
+  - `Diff (rho_ref - rho_cap) = -0.0569 [-0.1067, -0.0075]` (Refusal `Ret(d')` decays slightly faster than Capability across hops), **yet vs the 200-random-direction null (`null_rho_200 = 0.6809 [0.2383, 0.9506]`), `rho_ref` sits at the `74.0th` percentile and `rho_cap` at the `90.5th` percentile** (neither decays faster than random noise).
+- **Files:** `phase14_stage4_hops_behavioral_fineweb.csv`, `phase14_stage4_hops_judge_fineweb.csv`, `phase14_stage4_hops_summary_fineweb.csv`, `phase14_stage4_hops_decay_fineweb.csv`.
